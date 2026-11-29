@@ -6,10 +6,10 @@ using Autofac.Extras.Moq.Specification.Test.Stubs;
 
 namespace Autofac.Extras.Moq.Specification.Test;
 
-public class AutoMockFixture
+public class AutoMockTests
 {
     [Fact]
-    public void AbstractDependencyIsFulfilled()
+    public void AbstractDependencyIsFulfilledWithMock()
     {
         using (var mock = AutoMock.GetLoose())
         {
@@ -21,7 +21,7 @@ public class AutoMockFixture
     }
 
     [Fact]
-    public void BuildCallbackAllowsOverrides()
+    public void BuildCallbackRegistrationOverridesAutoMock()
     {
         var service = new TestImplementationOneA();
         using (var mock = AutoMock.GetLoose(b => b.RegisterInstance(service).As<ITestInterfaceOne>()))
@@ -32,7 +32,7 @@ public class AutoMockFixture
     }
 
     [Fact]
-    public void CanProvideConcreteTypesWithoutDefaultConstructors()
+    public void CreateWithConcreteDependencyWithoutDefaultConstructorDoesNotThrow()
     {
         // Issue #15
         // Dependency chains that have concrete types without default constructors
@@ -46,7 +46,7 @@ public class AutoMockFixture
     }
 
     [Fact]
-    public void DefaultConstructorIsLoose()
+    public void GetLooseDoesNotThrowOnUnmetExpectation()
     {
         using (var mock = AutoMock.GetLoose())
         {
@@ -56,7 +56,7 @@ public class AutoMockFixture
     }
 
     [Fact]
-    public void DefaultConstructorWorksWithAllTests()
+    public void GetLooseDoesNotThrowWhenAllExpectationsAreSetUp()
     {
         using (var mock = AutoMock.GetLoose())
         {
@@ -66,7 +66,7 @@ public class AutoMockFixture
     }
 
     [Fact]
-    public void DisposableStrictMocking()
+    public void StrictDisposableDependencyWithSetupDoesNotThrow()
     {
         using (var mock = AutoMock.GetStrict())
         {
@@ -78,7 +78,7 @@ public class AutoMockFixture
     }
 
     [Fact]
-    public void DisposableDoesNotThrowIfNotSetupInStrictMocking()
+    public void StrictDisposableDependencyWithoutSetupDoesNotThrowOnDispose()
     {
         using (var mock = AutoMock.GetStrict())
         {
@@ -90,7 +90,7 @@ public class AutoMockFixture
     }
 
     [Fact]
-    public void DisposableDoesThrowIfNotSetupAndDisposedBySutInStrictMocking()
+    public void StrictDisposableDisposedBySystemUnderTestWithoutSetupThrows()
     {
         using (var mock = AutoMock.GetStrict())
         {
@@ -101,7 +101,7 @@ public class AutoMockFixture
     }
 
     [Fact]
-    public void DisposableDoesNotThrowIfSetupAndDisposedBySutInStrictMocking()
+    public void StrictDisposableDisposedBySystemUnderTestWithSetupDoesNotThrow()
     {
         using (var mock = AutoMock.GetStrict())
         {
@@ -115,7 +115,7 @@ public class AutoMockFixture
     }
 
     [Fact]
-    public void DisposableDoesNotThrowWhenContainerIsDisposedWhenRegisteredManually()
+    public void StrictManuallyRegisteredDisposableMockDoesNotThrowOnDispose()
     {
         var mock = new Mock<IDisposable>(MockBehavior.Strict);
         var exception = Record.Exception(() =>
@@ -131,7 +131,7 @@ public class AutoMockFixture
     }
 
     [Fact]
-    public void ConcreteDependencyTypesThatImplementDisposableAreDisposedWhenContainerDisposes()
+    public void ConcreteDisposableDependenciesAreDisposedWithContainer()
     {
         RequiresAConcreteDisposableType sut;
         using (var mock = AutoMock.GetStrict())
@@ -164,7 +164,7 @@ public class AutoMockFixture
     }
 
     [Fact]
-    public void LooseWorksWithUnmetExpectations()
+    public void GetLooseWithUnmetExpectationsDoesNotThrow()
     {
         using (var loose = AutoMock.GetLoose())
         {
@@ -174,7 +174,7 @@ public class AutoMockFixture
     }
 
     [Fact]
-    public void NormalExpectationsAreNotVerifiedByDefault()
+    public void NonVerifiableExpectationsAreNotVerifiedOnDispose()
     {
         var exception = Record.Exception(() =>
         {
@@ -187,14 +187,14 @@ public class AutoMockFixture
     }
 
     [Fact]
-    public void ProperInitializationIsPerformed()
+    public void MockRepositoryIsAvailableOnLooseAndStrict()
     {
         Assert.NotNull(AutoMock.GetLoose().MockRepository);
         Assert.NotNull(AutoMock.GetStrict().MockRepository);
     }
 
     [Fact]
-    public void ProvideImplementation()
+    public void RegisteredImplementationIsUsedInsteadOfMock()
     {
         var newServiceA = new TestImplementationOneA();
 
@@ -207,7 +207,7 @@ public class AutoMockFixture
     }
 
     [Fact]
-    public void ProvideInstance()
+    public void RegisteredMockInstanceIsUsedByCreatedComponent()
     {
         var mockA = new Mock<ITestInterfaceOne>();
         mockA.Setup(x => x.RunOne());
@@ -221,7 +221,7 @@ public class AutoMockFixture
     }
 
     [Fact]
-    public void ProvideInstanceAndResolve()
+    public void RegisteredInstanceIsInvokedByCreatedComponent()
     {
         var serviceA = new TestImplementationOneA();
         using (var mock = AutoMock.GetLoose(cfg => cfg.RegisterInstance(serviceA).As<ITestInterfaceOne>()))
@@ -235,7 +235,7 @@ public class AutoMockFixture
     }
 
     [Fact]
-    public void RegularClassDependencyIsFulfilled()
+    public void ConcreteClassDependencyIsFulfilledWithMock()
     {
         using (var mock = AutoMock.GetLoose())
         {
@@ -247,7 +247,7 @@ public class AutoMockFixture
     }
 
     [Fact]
-    public void StrictWorksWithAllExpectationsMet()
+    public void GetStrictWithAllExpectationsMetDoesNotThrow()
     {
         using (var strict = AutoMock.GetStrict())
         {
@@ -257,7 +257,7 @@ public class AutoMockFixture
     }
 
     [Fact]
-    public void UnmetExpectationWithStrictMocksThrowsException()
+    public void GetStrictWithUnmetExpectationThrows()
     {
         using (var mock = AutoMock.GetStrict())
         {
@@ -266,7 +266,7 @@ public class AutoMockFixture
     }
 
     [Fact]
-    public void UnmetVerifiableExpectationsCauseExceptionByDefault()
+    public void UnmetVerifiableExpectationsThrowOnDispose()
     {
         Assert.Throws<MockException>(() =>
         {
@@ -278,7 +278,7 @@ public class AutoMockFixture
     }
 
     [Fact]
-    public void VerifyAllSetTrue_ExpectationsAreVerified()
+    public void VerifyAllWithMetExpectationsDoesNotThrow()
     {
         using (var mock = AutoMock.GetLoose())
         {
@@ -289,7 +289,7 @@ public class AutoMockFixture
     }
 
     [Fact]
-    public void VerifyAllSetTrue_UnmetExpectationsCauseException()
+    public void VerifyAllWithUnmetExpectationsThrowsOnDispose()
     {
         Assert.Throws<MockException>(() =>
         {
@@ -302,14 +302,14 @@ public class AutoMockFixture
     }
 
     [Fact]
-    public void LooseCreate_SuccessfulOnUnregisteredGeneric()
+    public void CreateUnregisteredGenericClassSucceeds()
     {
         var mock = AutoMock.GetLoose();
         Assert.NotNull(mock.Create<TestGenericClass<TestImplementationOneA>>());
     }
 
     [Fact]
-    public void MockNotAddedToEnumerableIfTypeIsRegistered()
+    public void EnumerableDependencyContainsOnlyRegisteredTypesWhenAnyAreRegistered()
     {
         var autoMock = AutoMock.GetLoose(c =>
         {
@@ -325,7 +325,7 @@ public class AutoMockFixture
     }
 
     [Fact]
-    public void MockAddedToEnumerableIfNoTypeIsRegistered()
+    public void EnumerableDependencyContainsMockWhenNoTypeIsRegistered()
     {
         var autoMock = AutoMock.GetLoose();
 
@@ -335,7 +335,7 @@ public class AutoMockFixture
     }
 
     [Fact]
-    public void CreateClassWithParameter()
+    public void CreateWithParameterUsesMatchingConstructor()
     {
         using (var autoMock = AutoMock.GetStrict())
         {
@@ -346,7 +346,7 @@ public class AutoMockFixture
     }
 
     [Fact]
-    public void MockOfDelegateTypeSucceeds()
+    public void MockOfDelegateTypeCanBeSetUpAndInvoked()
     {
         // Issue #48 - mocking a delegate type used to throw InvalidCastException
         // because the delegate Object does not implement IMocked<T>.
@@ -430,7 +430,7 @@ public class AutoMockFixture
     }
 
     [Fact]
-    public void MockedClassWithConstructorThrows()
+    public void MockOfClassWithDependenciesThrowsDependencyResolutionException()
     {
         using (var mock = AutoMock.GetLoose())
         {
@@ -440,7 +440,7 @@ public class AutoMockFixture
     }
 
     [Fact]
-    public void CreateNonGenericSameAsCreateGeneric()
+    public void CreateNonGenericReturnsSameInstanceAsCreateGeneric()
     {
         using (var mock = AutoMock.GetLoose())
         {
@@ -452,7 +452,7 @@ public class AutoMockFixture
     }
 
     [Fact]
-    public void ResolveInChildScope()
+    public void ChildScopeResolvesMockedService()
     {
         using (var mock = AutoMock.GetLoose())
         {

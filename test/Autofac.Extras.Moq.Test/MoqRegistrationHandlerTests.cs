@@ -9,17 +9,17 @@ using Autofac.Features.OwnedInstances;
 
 namespace Autofac.Extras.Moq.Test;
 
-public class MoqRegistrationHandlerFixture
+public class MoqRegistrationHandlerTests
 {
     private readonly MoqRegistrationHandler _systemUnderTest;
 
-    public MoqRegistrationHandlerFixture()
+    public MoqRegistrationHandlerTests()
     {
         _systemUnderTest = new MoqRegistrationHandler(new HashSet<Type>(), new HashSet<Type>());
     }
 
     [Fact]
-    public void RegistrationForConcreteClass_IsHandled()
+    public void RegistrationsFor_ConcreteClass()
     {
         var registrations = GetRegistrations<TestImplementationOneA>();
 
@@ -27,7 +27,7 @@ public class MoqRegistrationHandlerFixture
     }
 
     [Fact]
-    public void RegistrationForCreatedType_IsHandled()
+    public void RegistrationsFor_CreatedServiceType()
     {
         var createdServiceTypes = new HashSet<Type> { typeof(TestImplementationOneA) };
         var handler = new MoqRegistrationHandler(createdServiceTypes, new HashSet<Type>());
@@ -42,7 +42,7 @@ public class MoqRegistrationHandlerFixture
     }
 
     [Fact]
-    public void RegistrationForNonTypedService_IsNotHandled()
+    public void RegistrationsFor_NonTypedService()
     {
         var registrations = _systemUnderTest.RegistrationsFor(
             new KeyedService("key", typeof(string)),
@@ -52,7 +52,7 @@ public class MoqRegistrationHandlerFixture
     }
 
     [Fact]
-    public void RegistrationForNonClass_IsNotHandled()
+    public void RegistrationsFor_NonClass()
     {
         var registrations = GetRegistrations<int>();
 
@@ -60,7 +60,7 @@ public class MoqRegistrationHandlerFixture
     }
 
     [Fact]
-    public void RegistrationForString_IsNotHandled()
+    public void RegistrationsFor_String()
     {
         var registrations = GetRegistrations<string>();
 
@@ -68,7 +68,7 @@ public class MoqRegistrationHandlerFixture
     }
 
     [Fact]
-    public void RegistrationForSealedConcreteClass_IsHandled()
+    public void RegistrationsFor_SealedConcreteClass()
     {
         var registrations = GetRegistrations<TestSealedClass>();
 
@@ -76,7 +76,7 @@ public class MoqRegistrationHandlerFixture
     }
 
     [Fact]
-    public void RegistrationsForAbstractClass_IsHandled()
+    public void RegistrationsFor_AbstractClass()
     {
         var registrations = GetRegistrations<TestAbstractClass>();
 
@@ -84,7 +84,7 @@ public class MoqRegistrationHandlerFixture
     }
 
     [Fact]
-    public void RegistrationsForArrayType_IsHandled()
+    public void RegistrationsFor_ArrayType()
     {
         var registrations = GetRegistrations<ITestInterfaceOne[]>();
 
@@ -92,7 +92,7 @@ public class MoqRegistrationHandlerFixture
     }
 
     [Fact]
-    public void RegistrationsForGenericType_IsHandled()
+    public void RegistrationsFor_GenericType()
     {
         var registrations = GetRegistrations<ITestGenericInterface<TestImplementationOneA>>();
 
@@ -100,7 +100,7 @@ public class MoqRegistrationHandlerFixture
     }
 
     [Fact]
-    public void RegistrationsForIEnumerable_IsNotHandled()
+    public void RegistrationsFor_IEnumerable()
     {
         var registrations = GetRegistrations<IEnumerable<ITestInterfaceOne>>();
 
@@ -108,7 +108,7 @@ public class MoqRegistrationHandlerFixture
     }
 
     [Fact]
-    public void RegistrationsForInterface_IsHandled()
+    public void RegistrationsFor_Interface()
     {
         var registrations = GetRegistrations<ITestInterfaceOne>();
 
@@ -116,7 +116,7 @@ public class MoqRegistrationHandlerFixture
     }
 
     [Fact]
-    public void RegistrationsForIStartableType_IsNotHandled()
+    public void RegistrationsFor_IStartableType()
     {
         var registrations = GetRegistrations<ITestStartable>();
 
@@ -124,7 +124,7 @@ public class MoqRegistrationHandlerFixture
     }
 
     [Fact]
-    public void RegistrationsForLazy_IsNotHandled()
+    public void RegistrationsFor_Lazy()
     {
         var registrations = GetRegistrations<Lazy<ITestInterfaceOne>>();
 
@@ -132,7 +132,7 @@ public class MoqRegistrationHandlerFixture
     }
 
     [Fact]
-    public void RegistrationsForMeta_IsNotHandled()
+    public void RegistrationsFor_Meta()
     {
         var registrations = GetRegistrations<Meta<ITestInterfaceOne>>();
 
@@ -140,7 +140,7 @@ public class MoqRegistrationHandlerFixture
     }
 
     [Fact]
-    public void RegistrationsForOwned_IsNotHandled()
+    public void RegistrationsFor_Owned()
     {
         var registrations = GetRegistrations<Owned<ITestInterfaceOne>>();
 
@@ -148,7 +148,7 @@ public class MoqRegistrationHandlerFixture
     }
 
     [Fact]
-    public void AlreadyRegistered_NotHandled()
+    public void RegistrationsFor_AlreadyRegistered()
     {
         var registrations = GetRegistrations<TestImplementationOneA>(s => new[]
         {

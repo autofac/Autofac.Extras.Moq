@@ -19,6 +19,33 @@ public class MoqRegistrationHandlerTests
     }
 
     [Fact]
+    public void RegistrationsFor_AbstractClass()
+    {
+        var registrations = GetRegistrations<TestAbstractClass>();
+
+        Assert.NotEmpty(registrations);
+    }
+
+    [Fact]
+    public void RegistrationsFor_AlreadyRegistered()
+    {
+        var registrations = GetRegistrations<TestImplementationOneA>(s => new[]
+        {
+            new ServiceRegistration(new Mock<IResolvePipeline>().Object, new Mock<IComponentRegistration>().Object),
+        });
+
+        Assert.Empty(registrations);
+    }
+
+    [Fact]
+    public void RegistrationsFor_ArrayType()
+    {
+        var registrations = GetRegistrations<ITestInterfaceOne[]>();
+
+        Assert.NotEmpty(registrations);
+    }
+
+    [Fact]
     public void RegistrationsFor_ConcreteClass()
     {
         var registrations = GetRegistrations<TestImplementationOneA>();
@@ -42,56 +69,6 @@ public class MoqRegistrationHandlerTests
     }
 
     [Fact]
-    public void RegistrationsFor_NonTypedService()
-    {
-        var registrations = _systemUnderTest.RegistrationsFor(
-            new KeyedService("key", typeof(string)),
-            null);
-
-        Assert.Empty(registrations);
-    }
-
-    [Fact]
-    public void RegistrationsFor_NonClass()
-    {
-        var registrations = GetRegistrations<int>();
-
-        Assert.Empty(registrations);
-    }
-
-    [Fact]
-    public void RegistrationsFor_String()
-    {
-        var registrations = GetRegistrations<string>();
-
-        Assert.Empty(registrations);
-    }
-
-    [Fact]
-    public void RegistrationsFor_SealedConcreteClass()
-    {
-        var registrations = GetRegistrations<TestSealedClass>();
-
-        Assert.NotEmpty(registrations);
-    }
-
-    [Fact]
-    public void RegistrationsFor_AbstractClass()
-    {
-        var registrations = GetRegistrations<TestAbstractClass>();
-
-        Assert.NotEmpty(registrations);
-    }
-
-    [Fact]
-    public void RegistrationsFor_ArrayType()
-    {
-        var registrations = GetRegistrations<ITestInterfaceOne[]>();
-
-        Assert.NotEmpty(registrations);
-    }
-
-    [Fact]
     public void RegistrationsFor_GenericType()
     {
         var registrations = GetRegistrations<ITestGenericInterface<TestImplementationOneA>>();
@@ -108,19 +85,19 @@ public class MoqRegistrationHandlerTests
     }
 
     [Fact]
-    public void RegistrationsFor_Interface()
-    {
-        var registrations = GetRegistrations<ITestInterfaceOne>();
-
-        Assert.NotEmpty(registrations);
-    }
-
-    [Fact]
     public void RegistrationsFor_IStartableType()
     {
         var registrations = GetRegistrations<ITestStartable>();
 
         Assert.Empty(registrations);
+    }
+
+    [Fact]
+    public void RegistrationsFor_Interface()
+    {
+        var registrations = GetRegistrations<ITestInterfaceOne>();
+
+        Assert.NotEmpty(registrations);
     }
 
     [Fact]
@@ -140,6 +117,24 @@ public class MoqRegistrationHandlerTests
     }
 
     [Fact]
+    public void RegistrationsFor_NonClass()
+    {
+        var registrations = GetRegistrations<int>();
+
+        Assert.Empty(registrations);
+    }
+
+    [Fact]
+    public void RegistrationsFor_NonTypedService()
+    {
+        var registrations = _systemUnderTest.RegistrationsFor(
+            new KeyedService("key", typeof(string)),
+            null);
+
+        Assert.Empty(registrations);
+    }
+
+    [Fact]
     public void RegistrationsFor_Owned()
     {
         var registrations = GetRegistrations<Owned<ITestInterfaceOne>>();
@@ -148,12 +143,17 @@ public class MoqRegistrationHandlerTests
     }
 
     [Fact]
-    public void RegistrationsFor_AlreadyRegistered()
+    public void RegistrationsFor_SealedConcreteClass()
     {
-        var registrations = GetRegistrations<TestImplementationOneA>(s => new[]
-        {
-            new ServiceRegistration(new Mock<IResolvePipeline>().Object, new Mock<IComponentRegistration>().Object),
-        });
+        var registrations = GetRegistrations<TestSealedClass>();
+
+        Assert.NotEmpty(registrations);
+    }
+
+    [Fact]
+    public void RegistrationsFor_String()
+    {
+        var registrations = GetRegistrations<string>();
 
         Assert.Empty(registrations);
     }

@@ -2,9 +2,9 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 using Autofac.Core;
-using Autofac.Extras.Moq.Test.Stubs;
+using Autofac.Extras.Moq.Specification.Test.Stubs;
 
-namespace Autofac.Extras.Moq.Test;
+namespace Autofac.Extras.Moq.Specification.Test;
 
 public class AutoMockFixture
 {
